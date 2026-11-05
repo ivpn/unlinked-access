@@ -35,3 +35,8 @@ tasks:
           echo "Running go vet in $module_dir"
           (cd "$module_dir" && go vet ./...)
         done
+  merge_branches:
+    desc: Merge a chain of branches and push them (prompts for remote and branches)
+    interactive: true
+    cmds:
+      - ./scripts/merge-branches.sh
