@@ -1,5 +1,8 @@
 version: "3"
 
+env:
+  GOFLAGS: -mod=mod
+
 tasks:
   build:
     cmds:
