@@ -51,5 +51,5 @@ jobs:
           # Find all go.mod files under the repo
           find . -name 'go.mod' -exec dirname {} \; | grep -v '^./proto$' | while read module_dir; do
             echo "go modernize $module_dir"
-            (cd "$module_dir" && go run golang.org/x/tools/gopls/internal/analysis/modernize/cmd/modernize@latest -test ./...)
+            (cd "$module_dir" && go run golang.org/x/tools/go/analysis/passes/modernize/cmd/modernize@v0.53.0 -test ./...)
           done
