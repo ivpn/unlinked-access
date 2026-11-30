@@ -4,6 +4,13 @@ on:
   push:
     branches:
       - staging
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Git branch to deploy to staging'
+        required: false
+        default: 'staging'
+        type: string
 
 env:
   AUTH_TOKEN: auth/token
