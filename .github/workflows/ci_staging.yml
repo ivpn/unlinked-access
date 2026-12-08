@@ -29,13 +29,14 @@ jobs:
       contents: read
 
     steps:
-      - name: Checkout PR branch
+      - name: Checkout branch
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
-          ref: 'staging'
+          # Push events have no inputs, so they build staging.
+          ref: ${{ inputs.branch || 'staging' }}
 
-      - name: Pull changes from branch
-        run: git pull origin staging
+      - name: Show commit being built
+        run: git log -1 --format='%H %s'
 
       - name: Build auth token image
         run: docker build -t $REGISTRY/$AUTH_TOKEN:$TAG -f services/token/Dockerfile .
